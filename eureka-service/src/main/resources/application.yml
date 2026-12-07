@@ -1,0 +1,23 @@
+spring:
+    application:
+        name: eureka-service
+server:
+    port: 8761
+eureka:
+    client:
+        fetch-registry: false
+        register-with-eureka: false
+    server:
+        peer-node-read-timeout-ms: 10000
+    instance:
+        hostname: ${EUREKA_INSTANCE_HOSTNAME:eureka-service}
+        prefer-ip-address: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info,prometheus, metrics
+    endpoint:
+        health:
+            show-details: always
